@@ -128,7 +128,7 @@ def build_logo(card_path):
         "  ink: 'rgb(%d, %d, %d)'\n"
         "};\n"
     ) % (base64.b64encode(data).decode("ascii"), logo.width, logo.height, *ink)
-    with open(os.path.join(ROOT, "src", "logo-data.js"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "src", "logo-data.js"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(js)
     print("logo:", logo.size, "ink", ink, len(data), "bytes")
 
@@ -168,6 +168,9 @@ def subset_font(path, style):
             name.setName(ps, rec.nameID, rec.platformID, rec.platEncID, rec.langID)
         elif rec.nameID == 2:
             name.setName(style, rec.nameID, rec.platformID, rec.platEncID, rec.langID)
+    # Keep Carlito's own head.modified date instead of "now", so rebuilding
+    # from the same font gives byte-identical output.
+    font.recalcTimestamp = False
     buf = io.BytesIO()
     font.save(buf)
     return buf.getvalue(), font.getBestCmap()
@@ -207,7 +210,7 @@ def build_fonts(font_dir):
     for style, b64 in parts:
         js.append("  %s: '%s'," % (style.lower(), b64))
     js.append("};")
-    with open(os.path.join(ROOT, "src", "fonts-data.js"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "src", "fonts-data.js"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(js) + "\n")
 
 
