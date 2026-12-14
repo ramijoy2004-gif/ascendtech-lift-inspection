@@ -1,0 +1,16 @@
+# Netlify CLI link to the live site (local to this machine)
+.netlify/
+
+# Editor / extension runtime files
+.github/modernize/
+.claude/settings.local.json
+
+# Sample PDFs from tools/sample-report.js
+samples/
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

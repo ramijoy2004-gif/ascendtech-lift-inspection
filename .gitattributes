@@ -1,0 +1,4 @@
+# Keep LF line endings in the working copy too, so files stay byte-identical
+# to what is deployed (Windows git would otherwise convert them to CRLF).
+* text=auto eol=lf
+*.png binary

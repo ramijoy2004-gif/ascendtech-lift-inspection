@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14112a">
+<title>Lift Maintenance Inspection | Ascendtech Ele &amp; Elevator</title>
+<meta name="description" content="Record a monthly lift maintenance inspection and download the service report as a PDF.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__bar">
+    <div class="wrap masthead__inner">
+      <img class="masthead__logo" src="assets/logo.png" alt="Ascendtech Ele &amp; Elevator" width="449" height="89">
+      <p class="masthead__services">Erection &middot; Renovation &middot; Maintenance</p>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero__eyebrow">Ascendtech Ele &amp; Elevator</p>
+      <h1 class="hero__title">LIFT MAINTENANCE INSPECTION</h1>
+      <p class="hero__lead">Maintenance Inspection &amp; Service Record</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main">
+  <form id="inspectionForm" novalidate>
+
+    <!-- ===== Site information ===== -->
+    <section class="card" aria-labelledby="siteHeading">
+      <div class="card__head">
+        <span class="step" aria-hidden="true">1</span>
+        <div>
+          <h2 id="siteHeading">Site Information</h2>
+          <p>Printed at the top of the maintenance report.</p>
+        </div>
+      </div>
+      <div class="card__body fields">
+        <div class="field field--wide">
+          <label for="siteName">Site Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="siteName" name="siteName" placeholder="Enter site/building name"
+                 maxlength="80" autocomplete="off" required aria-describedby="siteName-error">
+          <p class="field__error" id="siteName-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="inspectionDate">Inspection Date <span class="req" aria-hidden="true">*</span></label>
+          <input type="date" id="inspectionDate" name="inspectionDate" required
+                 min="2000-01-01" max="2099-12-31" aria-describedby="inspectionDate-error">
+          <p class="field__error" id="inspectionDate-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="technicianName">Technician Name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="technicianName" name="technicianName"
+                 placeholder="Enter technician/maintenance personnel name"
+                 maxlength="60" autocomplete="name" required aria-describedby="technicianName-error">
+          <p class="field__error" id="technicianName-error" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Checklist ===== -->
+    <section class="card card--checklist" id="checklistCard" aria-labelledby="checklistHeading">
+      <div class="card__head">
+        <span class="step" aria-hidden="true">2</span>
+        <div>
+          <h2 id="checklistHeading">Check List of Monthly Maintenance Lift</h2>
+          <p>Tick every activity completed on this visit.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="progress">
+          <p class="progress__label" aria-live="polite">
+            <strong id="doneCount">0</strong> / <span id="totalCount">0</span> Activities Completed
+          </p>
+          <div class="progress__track" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
+        </div>
+        <div class="toolbar__buttons">
+          <button type="button" class="btn btn--chip" id="selectAll">Select All</button>
+          <button type="button" class="btn btn--chip btn--chip-quiet" id="deselectAll">Deselect All</button>
+        </div>
+      </div>
+
+      <div class="checklist__head" aria-hidden="true">
+        <span>Sr. No</span><span>Description of Check</span><span>Inspection</span>
+      </div>
+      <ol class="checklist" id="checklist" aria-describedby="checklist-error"></ol>
+      <p class="field__error field__error--block" id="checklist-error" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== Optional form details ===== -->
+    <details class="card extras" id="extras">
+      <summary class="card__head extras__summary">
+        <span class="step step--muted" aria-hidden="true">3</span>
+        <div>
+          <h2>Additional Form Details <span class="optional">Optional</span></h2>
+          <p>Service ID, UIN number, time in / out, remarks and trial result.</p>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 9.3 12 14.6l5.3-5.3 1.4 1.4L12 17.4l-6.7-6.7z"/></svg>
+      </summary>
+      <div class="card__body fields">
+        <div class="field">
+          <label for="serviceId">Service ID</label>
+          <input type="text" id="serviceId" name="serviceId" maxlength="30" autocomplete="off" aria-describedby="serviceId-error">
+          <p class="field__error" id="serviceId-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="uinNumber">UIN Number</label>
+          <input type="text" id="uinNumber" name="uinNumber" maxlength="30" autocomplete="off" aria-describedby="uinNumber-error">
+          <p class="field__error" id="uinNumber-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="timeIn">Time In</label>
+          <input type="time" id="timeIn" name="timeIn">
+        </div>
+        <div class="field">
+          <label for="timeOut">Time Out</label>
+          <input type="time" id="timeOut" name="timeOut">
+        </div>
+        <div class="field field--wide">
+          <label for="remarks">Remarks</label>
+          <textarea id="remarks" name="remarks" rows="3" maxlength="400" aria-describedby="remarks-error"></textarea>
+          <p class="field__error" id="remarks-error" aria-live="polite"></p>
+        </div>
+        <fieldset class="field choice">
+          <legend>1. Over All Trial is Satisfactory</legend>
+          <div class="segmented">
+            <label><input type="radio" name="trial" value="Yes"><span>Yes</span></label>
+            <label><input type="radio" name="trial" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field choice">
+          <legend>2. Immediate rectification</legend>
+          <div class="segmented">
+            <label><input type="radio" name="rectification" value="Required"><span>Required</span></label>
+            <label><input type="radio" name="rectification" value="Not Required"><span>Not Required</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </details>
+
+    <!-- ===== Submit ===== -->
+    <section class="actions" aria-label="Generate report">
+      <div class="alert" id="formAlert" role="alert" tabindex="-1" hidden>
+        <p class="alert__title">Please fix the following before generating the report:</p>
+        <ul id="formAlertList"></ul>
+      </div>
+
+      <div class="actions__buttons">
+        <button type="submit" class="btn btn--primary" id="generateBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btn__label">GENERATE MAINTENANCE REPORT</span>
+        </button>
+        <button type="button" class="btn btn--outline" id="resetBtn">RESET FORM</button>
+      </div>
+
+      <div class="success" id="successPanel" role="status" hidden>
+        <svg class="success__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>
+        <div class="success__text">
+          <p class="success__title">Maintenance report generated successfully!</p>
+          <p class="success__file" id="successFile"></p>
+        </div>
+        <a class="btn btn--success" id="downloadLink" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3V3Zm-6 15h14v2H5v-2Z"/></svg>
+          Download PDF
+        </a>
+      </div>
+
+      <p class="privacy">The PDF is created on this device. Nothing you enter is uploaded or stored.</p>
+    </section>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner" id="companyFooter"></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <p class="noscript">This form needs JavaScript to build the PDF report. Please enable JavaScript and reload the page.</p>
+</noscript>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="src/data.js"></script>
+<script src="src/logo-data.js"></script>
+<script src="src/fonts-data.js"></script>
+<script src="src/report.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
